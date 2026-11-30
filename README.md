@@ -26,6 +26,6 @@ The workspace uses TypeScript 6 and pkgroll to build both packages in dependency
 The parser uses MDX 3 and unified 11 and requires Node.js 20.19 or later.
 Use `@mdx-js/react` 3 for the MDX provider and upgrade `oh-markdown` and `@oh-markdown/react` together.
 The renderer requires React 18 or later. Its optional type peer supports `@types/react` 18.2.9 through 18.x and 19.x.
-For React 19 with TypeScript, follow the [MDX JSX type setup](https://mdxjs.com/docs/getting-started/#types).
-Declare MDX's JSX namespace once in your app and keep any existing declaration.
+For React 19 with TypeScript, add `@types/mdx` as a dev dependency of your app and follow the [MDX JSX type setup](https://mdxjs.com/docs/getting-started/#types).
+Keep any existing MDX JSX declaration in your app.
 The parser treats import/export statements and JavaScript expressions in Markdown as text and retains the existing restrictions on component attributes.
