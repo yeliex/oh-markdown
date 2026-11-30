@@ -3,7 +3,29 @@ parse and recompile markdown for render by js, support jsx, dom-tree or html.
 
 ## Install
 ```bash
-yarn add oh-markdown
+pnpm add oh-markdown
 # OR
 npm install oh-markdown --save
 ```
+
+## Development
+
+Use Node.js 24 for development. Enable Corepack and run these commands from the repository root:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+```
+
+The workspace uses TypeScript 6 and pkgroll to build both packages in dependency order. Each package emits ESM and type declarations to `es/`.
+`pnpm test` runs the build, type checks, and unit tests. `pnpm clean` removes the build output.
+
+## Upgrading to version 2
+
+The parser uses MDX 3 and unified 11 and requires Node.js 20.19 or later.
+Use `@mdx-js/react` 3 for the MDX provider and upgrade `oh-markdown` and `@oh-markdown/react` together.
+The renderer requires React 18 or later. Its optional type peer supports `@types/react` 18.2.9 through 18.x and 19.x.
+For React 19 with TypeScript, add `@types/mdx` as a dev dependency of your app and follow the [MDX JSX type setup](https://mdxjs.com/docs/getting-started/#types).
+Keep any existing MDX JSX declaration in your app.
+The parser treats import/export statements and JavaScript expressions in Markdown as text and retains the existing restrictions on component attributes.
