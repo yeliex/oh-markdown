@@ -8,6 +8,7 @@
     "outDir": "es"
   },
   "include": [
-    "src"
+    "src",
+    "typings/mdx-jsx.d.ts"
   ]
 }

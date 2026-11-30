@@ -9,4 +9,4 @@ Upgrade to MDX 3, unified 11, and newer Markdown parsing dependencies. Compile J
 
 The minimum supported Node.js version is 20.19. Use `@mdx-js/react` 3 for the MDX provider. Development and testing use React 19, Jest 30, Changesets 3, and Husky 9.
 
-The React renderer supports React 18 and 19 and uses the scoped JSX namespace in its declarations. The renderer and parser are released together as version 2.
+The React renderer supports React 18 and 19. React 19 TypeScript projects use the standard MDX JSX type setup in the consuming app. The renderer and parser are released together as version 2.

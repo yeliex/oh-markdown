@@ -11,7 +11,7 @@
     "test:type": "pnpm -r run test:type && tsc --noEmit -p __tests__/tsconfig.json",
     "test": "pnpm build && pnpm test:type && pnpm test:unit",
     "prepare": "husky",
-    "release": "pnpm test && changeset version && changeset publish"
+    "release": "pnpm test && changeset version && pnpm install --lockfile-only && changeset publish"
   },
   "license": "MIT",
   "bugs": {
