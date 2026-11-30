@@ -8,9 +8,9 @@ pnpm add oh-markdown
 npm install oh-markdown --save
 ```
 
-## 开发
+## Development
 
-开发建议使用 Node.js 24，启用 Corepack 后，在仓库根目录运行：
+Use Node.js 24 for development. Enable Corepack and run these commands from the repository root:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -18,12 +18,12 @@ pnpm build
 pnpm test
 ```
 
-工作区使用 TypeScript 6 和 pkgroll，按依赖顺序构建两个包，输出 ESM 和类型声明到各自的 `es/` 目录。
-`pnpm test` 包含构建、类型检查和单元测试；`pnpm clean` 清理构建产物。
+The workspace uses TypeScript 6 and pkgroll to build both packages in dependency order. Each package emits ESM and type declarations to `es/`.
+`pnpm test` runs the build, type checks, and unit tests. `pnpm clean` removes the build output.
 
-## 升级兼容性
+## Upgrading to version 2
 
-新版解析器使用 MDX 3、unified 11，运行环境要求 Node.js 20.19 或更高版本。
-使用 MDX provider 时需安装 `@mdx-js/react` 3；`@oh-markdown/react` 的类型声明引用 `oh-markdown`，两者需要配套升级。
-React 渲染包要求 React 18 或更高版本；React 17 的 JSX runtime 无法通过原生 ESM 入口解析。React 18 的 TypeScript 项目需使用 `@types/react` 18.3.31 或更高补丁版本；React 19 的类型已适配。
-正文中的 import/export 和 JavaScript 表达式继续作为文本处理，组件属性继续使用已有的受限解析规则。
+The parser uses MDX 3 and unified 11 and requires Node.js 20.19 or later.
+Use `@mdx-js/react` 3 for the MDX provider and upgrade `oh-markdown` and `@oh-markdown/react` together.
+The renderer requires React 18 or later. Its optional type peer supports `@types/react` 18.2.9 through 18.x and 19.x.
+The parser treats import/export statements and JavaScript expressions in Markdown as text and retains the existing restrictions on component attributes.

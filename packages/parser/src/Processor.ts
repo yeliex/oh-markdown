@@ -16,6 +16,7 @@ import { optionsToString } from './utils.js';
 import { type Compatible as VFileCompatible } from 'vfile';
 import { SourceMapGenerator } from 'source-map';
 import remarkGfm from 'remark-gfm';
+import remarkCjkFriendly from 'remark-cjk-friendly/parseOnly';
 import rehypeToc from './plugins/rehype-toc.js';
 import rehypeCompileNode from './plugins/rehype-compile-node.js';
 import rehypeCompileHtml, { type HtmlNode } from './plugins/rehype-compile-html.js';
@@ -87,6 +88,7 @@ type GetProcessorOptions = OutputOptions & (
 
 const remarkPlugins: PluggableList = [
     remarkBreaks,
+    remarkCjkFriendly,
     remarkGfm,
     remarkJSX,
     [remarkFrontmatter, ['yaml', 'toml']],

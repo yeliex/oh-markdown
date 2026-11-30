@@ -3,10 +3,10 @@
 "@oh-markdown/react": major
 ---
 
-使用 pnpm 管理工作区并替代 Turbo 任务编排，改用 pkgroll 生成 ESM 和类型声明，升级至 TypeScript 6。
+Use pnpm for the workspace and task orchestration, build ESM and declaration files with pkgroll, and upgrade to TypeScript 6.
 
-升级至 MDX 3、unified 11 及新版 Markdown 解析依赖，通过 MDX 公开接口编译 JSX，并保留受限输入语法。替换存在原型污染问题的 lodash.set，升级 YAML/TOML 和 ESTree 工具。
+Upgrade to MDX 3, unified 11, and newer Markdown parsing dependencies. Compile JSX through the public MDX interface and retain restricted Markdown syntax and CJK emphasis support. Replace lodash.set and update the YAML, TOML, and ESTree utilities.
 
-运行环境最低要求变为 Node.js 20.19，MDX provider 需要 @mdx-js/react 3。开发和测试使用 React 19、Jest 30、Changesets 3 和 Husky 9。
+The minimum supported Node.js version is 20.19. Use `@mdx-js/react` 3 for the MDX provider. Development and testing use React 19, Jest 30, Changesets 3, and Husky 9.
 
-适配 React 19 的 JSX 类型命名空间，并检查构建后的声明文件。React 渲染包最低要求 React 18，以支持原生 ESM 的 JSX runtime 解析；React 18 的 TypeScript 项目需要使用 @types/react 18.3.31 或更高补丁版本。
+The React renderer supports React 18 and 19 and uses the scoped JSX namespace in its declarations. The renderer and parser are released together as version 2.
