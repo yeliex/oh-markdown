@@ -1,4 +1,4 @@
-import { createElement, forwardRef, memo } from 'react';
+import { createContext, createElement, forwardRef, memo, useContext } from 'react';
 import { MDComponent } from '@oh-markdown/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Processor } from 'oh-markdown';
@@ -17,12 +17,13 @@ describe('依赖升级兼容性', () => {
             .toBe('<span>Widget</span>');
     });
 
-    test('不能将嵌套组件映射对象作为 React 组件渲染', () => {
-        const nodes = processor.toNodeSync('<Widget />').data;
-        expect(() => renderToStaticMarkup(createElement(MDComponent, {
-            nodes,
-            components: { Widget: { Inner: () => null } },
-        }))).toThrow('组件映射必须是有效的 React 组件');
+    test('passes the mapped context provider value to its children', () => {
+        const Theme = createContext('light');
+        const Label = () => createElement('span', null, useContext(Theme));
+        const nodes = processor.toNodeSync('<Theme value="dark"><Label /></Theme>').data;
+        const components = { Theme: Theme.Provider, Label };
+        expect(renderToStaticMarkup(createElement(MDComponent, { nodes, components })))
+            .toBe('<span>dark</span>');
     });
 
     test.each(['__proto__', 'constructor.prototype'])('自定义属性不能通过 %s 污染原型', (path) => {

@@ -1,7 +1,6 @@
 import type { Processor } from 'oh-markdown';
 import { useMDXComponents } from '@mdx-js/react';
-import { useMemo, type ReactNode, createElement } from 'react';
-import { isValidElementType } from 'react-is';
+import { useMemo, type JSX, type ReactNode, createElement } from 'react';
 
 interface IProps {
     nodes: Array<
@@ -54,11 +53,8 @@ const renderNode = (node: IProps['nodes'][0], components: ReturnType<typeof useM
         component = components[component];
     }
 
-    if (!isValidElementType(component)) {
-        throw new TypeError(`组件映射必须是有效的 React 组件：${node.type === 'component' ? node.name : node.tagName}`);
-    }
-
-    return createElement(component, {
+    // MDX also allows nested maps. Let the host React version validate the resolved element type.
+    return createElement(component as JSX.ElementType, {
             key,
             ...node.properties,
         }, node.children?.length ?
