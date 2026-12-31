@@ -1,7 +1,7 @@
 {
   "private": true,
   "engines": {
-    "node": "^22.11.0 || ^24.0.0 || >=26.0.0"
+    "node": "^24.0.0"
   },
   "description": "Oh! Markdown~ parse and recompile markdown for render by js, support jsx, dom-tree or html",
   "scripts": {

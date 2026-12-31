@@ -10,7 +10,7 @@ npm install oh-markdown --save
 
 ## Development
 
-Use Node.js 24 for development. Enable Corepack and run these commands from the repository root:
+Use Node.js 24 to develop, build, and publish the packages. Enable Corepack and run these commands from the repository root:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -23,7 +23,7 @@ The workspace uses TypeScript 6 and pkgroll to build both packages in dependency
 
 ## Upgrading to version 2
 
-The parser uses MDX 3.2 and unified 11 and requires Node.js 20.19 or later.
+Both published packages require Node.js 20.19 or later. The parser uses MDX 3.2 and unified 11.
 Upgrade `oh-markdown` and `@oh-markdown/react` together and use `@mdx-js/react@^3.2.0`.
 The app and renderer must share one copy of `@mdx-js/react` for custom component mappings to take effect.
 The renderer requires React 18 or later. Its optional type peer supports `@types/react` 18.2.9 through 18.x and 19.x.
