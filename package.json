@@ -30,6 +30,7 @@
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "@typescript/typescript6": "^6.0.2",
     "husky": "^9.1.7",
     "jest": "^30.5.2",
     "oh-markdown": "workspace:*",
@@ -37,7 +38,7 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "ts-jest-resolver": "^2.0.1",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.3.4"
 }

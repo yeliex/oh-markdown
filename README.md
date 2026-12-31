@@ -18,7 +18,7 @@ pnpm build
 pnpm test
 ```
 
-The workspace uses TypeScript 6 and pkgroll to build both packages in dependency order. Each package emits ESM and type declarations to `es/`.
+The workspace uses TypeScript 7 for type checking. Each package emits ESM and type declarations to `es/` through pkgroll, which uses `@typescript/typescript6` to bundle declarations.
 `pnpm test` runs the build, type checks, and unit tests. `pnpm clean` removes the build output.
 
 ## Upgrading to version 2
