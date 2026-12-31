@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
 import { Processor } from 'oh-markdown';
 import { MDComponent } from '@oh-markdown/react';
 import { createElement } from 'react';
@@ -24,38 +26,41 @@ const cases = [
 describe('CJK 强调兼容', () => {
     const processor = new Processor();
 
-    test.each(cases)('节点和 HTML：%s', async (markdown, html) => {
-        const nodes = await processor.toNode(markdown);
-        expect(renderToStaticMarkup(createElement(MDComponent, { nodes: nodes.data }))).toBe(html);
-        expect(processor.toNodeSync(markdown)).toEqual(nodes);
+    for (const [markdown, html] of cases) {
+        test(`Nodes and HTML: ${markdown}`, async () => {
+            const nodes = await processor.toNode(markdown);
+            assert.equal(renderToStaticMarkup(createElement(MDComponent, { nodes: nodes.data })), html);
+            assert.deepEqual(processor.toNodeSync(markdown), nodes);
 
-        const result = await processor.toHtml(markdown);
-        expect(result.data).toEqual([{ type: 'html', content: html }]);
-        expect(processor.toHtmlSync(markdown)).toEqual(result);
-    });
+            const result = await processor.toHtml(markdown);
+            assert.deepEqual(result.data, [{ type: 'html', content: html }]);
+            assert.deepEqual(processor.toHtmlSync(markdown), result);
+        });
 
-    test.each(cases)('JSX 样例 %#', async (markdown, html) => {
-        const result = await processor.toJsx(markdown);
-        const component = await toModule(result.data);
-        expect(renderToStaticMarkup(createElement(component))).toBe(html);
-        expect(processor.toJsxSync(markdown).data).toBe(result.data);
-    });
+        test(`JSX: ${markdown}`, async () => {
+            const result = await processor.toJsx(markdown);
+            const component = await toModule(result.data);
+            assert.equal(renderToStaticMarkup(createElement(component)), html);
+            assert.equal(processor.toJsxSync(markdown).data, result.data);
+        });
+    }
 
     test('AST 中产生强调节点', () => {
-        expect(processor.parse('**重要：**继续')).toMatchObject({
-            children: [{
-                type: 'paragraph',
-                children: [
-                    { type: 'strong', children: [{ type: 'text', value: '重要：' }] },
-                    { type: 'text', value: '继续' },
-                ],
-            }],
-        });
+        const root = processor.parse('**重要：**继续');
+        assert.equal(root.children.length, 1);
+        const paragraph = root.children[0];
+        assert.equal(paragraph.type, 'paragraph');
+        assert.equal(paragraph.children.length, 2);
+        const [strong, text] = paragraph.children;
+        assert.equal(strong.type, 'strong');
+        assert.equal(strong.children.length, 1);
+        assert.partialDeepStrictEqual(strong.children[0], { type: 'text', value: '重要：' });
+        assert.partialDeepStrictEqual(text, { type: 'text', value: '继续' });
     });
 
     test('代码块保留原文', async () => {
         const result = await processor.toHtml('```text\n**重要：**继续\n```');
-        expect(result.data).toEqual([{
+        assert.deepEqual(result.data, [{
             type: 'html',
             content: '<pre><code class="language-text">**重要：**继续\n</code></pre>',
         }]);
@@ -66,9 +71,9 @@ describe('CJK 强调兼容', () => {
             toc: true,
             removeTitle: true,
         });
-        expect(result.title).toBe('标题');
-        expect(result.toc).toEqual(expect.arrayContaining([expect.objectContaining({ title: '注意：说明' })]));
-        expect(JSON.stringify(result.data)).toContain('"name":"Card"');
-        expect(JSON.stringify(result.data)).toContain('"tagName":"strong"');
+        assert.equal(result.title, '标题');
+        assert.ok(result.toc?.some(item => item.title === '注意：说明'));
+        assert.ok(JSON.stringify(result.data).includes('"name":"Card"'));
+        assert.ok(JSON.stringify(result.data).includes('"tagName":"strong"'));
     });
 });

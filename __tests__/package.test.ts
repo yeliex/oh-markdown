@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
+import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 test('构建产物支持解析、JSX 生成和 React 渲染', () => {
-    // 独立 Node 进程通过包入口加载产物，避免 Jest resolver 将导入重定向到源码。
+    // A plain Node process loads the published entry points without tsx's source aliases.
     execFileSync(process.execPath, ['--input-type=module', '--eval', `
         import assert from 'node:assert/strict';
         import { Processor } from 'oh-markdown';

@@ -1,51 +1,29 @@
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
 import { Processor } from 'oh-markdown';
 
 describe('Parse', () => {
-    test('should parse', async () => {
+    test('should parse', () => {
         const processor = new Processor();
-        const result: any = processor.parse('# Hello World');
+        const result = processor.parse('# Hello World');
 
-        expect(result.type).toBe('root');
-        expect(result.children.length).toBe(1);
-        expect(result.children[0].type).toBe('heading');
-        expect(result.children[0].depth).toBe(1);
-        expect(result.children[0].children[0].type).toBe('text');
-        expect(result.children[0].children[0].value).toBe('Hello World');
+        assert.equal(result.type, 'root');
+        assert.equal(result.children.length, 1);
+        const heading = result.children[0];
+        assert.equal(heading.type, 'heading');
+        assert.equal(heading.depth, 1);
+        assert.partialDeepStrictEqual(heading.children[0], { type: 'text', value: 'Hello World' });
     });
 
-    test('should parse front-matter yaml', async () => {
-        const processor = new Processor();
-        const result: any = processor.parse(
-            `---
-matter: front
----
-
-# Hello World`);
-
-        expect(result.type).toBe('root');
-        expect(result.children[0].type).toBe('yaml');
-        expect(result.children[0].value).toBe('matter: front');
-        expect(result.children[1].type).toBe('heading');
-        expect(result.children[1].depth).toBe(1);
-        expect(result.children[1].children[0].type).toBe('text');
-        expect(result.children[1].children[0].value).toBe('Hello World');
-    });
-
-    test('should parse front-matter toml', async () => {
-        const processor = new Processor();
-        const result: any = processor.parse(
-            `+++
-matter: front
-+++
-
-# Hello World`);
-
-        expect(result.type).toBe('root');
-        expect(result.children[0].type).toBe('toml');
-        expect(result.children[0].value).toBe('matter: front');
-        expect(result.children[1].type).toBe('heading');
-        expect(result.children[1].depth).toBe(1);
-        expect(result.children[1].children[0].type).toBe('text');
-        expect(result.children[1].children[0].value).toBe('Hello World');
-    });
+    for (const [type, fence] of [['yaml', '---'], ['toml', '+++']]) {
+        test(`should parse front-matter ${type}`, () => {
+            const result = new Processor().parse(`${fence}\nmatter: front\n${fence}\n\n# Hello World`);
+            assert.equal(result.type, 'root');
+            assert.partialDeepStrictEqual(result.children[0], { type, value: 'matter: front' });
+            const heading = result.children[1];
+            assert.equal(heading.type, 'heading');
+            assert.equal(heading.depth, 1);
+            assert.partialDeepStrictEqual(heading.children[0], { type: 'text', value: 'Hello World' });
+        });
+    }
 });

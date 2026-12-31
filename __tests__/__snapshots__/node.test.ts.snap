@@ -1,197 +1,195 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
-
-exports[`Output as Node should output node 1`] = `
+exports[`Output as Node > should output node 1`] = `
 {
-  "data": [
+  data: [
     {
-      "children": [
+      children: [
         {
-          "type": "text",
-          "value": "Hello World",
-        },
+          type: 'text',
+          value: 'Hello World'
+        }
       ],
-      "properties": {
-        "id": "hello-world",
+      properties: {
+        id: 'hello-world'
       },
-      "tagName": "h1",
-      "type": "element",
+      tagName: 'h1',
+      type: 'element'
     },
     {
-      "children": [
+      children: [
         {
-          "type": "text",
-          "value": "sub",
-        },
+          type: 'text',
+          value: 'sub'
+        }
       ],
-      "properties": {
-        "id": "sub",
+      properties: {
+        id: 'sub'
       },
-      "tagName": "h2",
-      "type": "element",
+      tagName: 'h2',
+      type: 'element'
     },
     {
-      "children": [
+      children: [
         {
-          "children": [
+          children: [
             {
-              "type": "text",
-              "value": "1",
-            },
+              type: 'text',
+              value: '1'
+            }
           ],
-          "properties": {},
-          "tagName": "li",
-          "type": "element",
+          properties: {},
+          tagName: 'li',
+          type: 'element'
         },
         {
-          "children": [
+          children: [
             {
-              "type": "text",
-              "value": "2",
-            },
+              type: 'text',
+              value: '2'
+            }
           ],
-          "properties": {},
-          "tagName": "li",
-          "type": "element",
-        },
+          properties: {},
+          tagName: 'li',
+          type: 'element'
+        }
       ],
-      "properties": {},
-      "tagName": "ul",
-      "type": "element",
-    },
+      properties: {},
+      tagName: 'ul',
+      type: 'element'
+    }
   ],
-  "meta": {},
-  "title": "Hello World",
-  "toc": undefined,
+  meta: {},
+  title: 'Hello World',
+  toc: undefined
 }
 `;
 
-exports[`Output as Node should support HTML tag 1`] = `
+exports[`Output as Node > should support HTML tag 1`] = `
 {
-  "data": [
+  data: [
     {
-      "children": [
+      children: [
         {
-          "type": "text",
-          "value": "Hello World",
-        },
+          type: 'text',
+          value: 'Hello World'
+        }
       ],
-      "properties": {
-        "id": "hello-world",
+      properties: {
+        id: 'hello-world'
       },
-      "tagName": "h1",
-      "type": "element",
+      tagName: 'h1',
+      type: 'element'
     },
     {
-      "children": [],
-      "name": "test",
-      "properties": {
-        "array": [
+      children: [],
+      name: 'test',
+      properties: {
+        array: [
           1,
-          "string",
+          'string',
           {
-            "obj": true,
-          },
+            obj: true
+          }
         ],
-        "number": 1,
-        "object": {
-          "obj": true,
+        number: 1,
+        object: {
+          obj: true
         },
-        "string": "string",
+        string: 'string'
       },
-      "type": "component",
-    },
+      type: 'component'
+    }
   ],
-  "meta": {},
-  "title": "Hello World",
-  "toc": undefined,
+  meta: {},
+  title: 'Hello World',
+  toc: undefined
 }
 `;
 
-exports[`Output as Node should support HTML tag with children 1`] = `
+exports[`Output as Node > should support HTML tag with children 1`] = `
 {
-  "data": [
+  data: [
     {
-      "children": [
+      children: [
         {
-          "type": "text",
-          "value": "Hello World",
-        },
+          type: 'text',
+          value: 'Hello World'
+        }
       ],
-      "properties": {
-        "id": "hello-world",
+      properties: {
+        id: 'hello-world'
       },
-      "tagName": "h1",
-      "type": "element",
+      tagName: 'h1',
+      type: 'element'
     },
     {
-      "children": [
+      children: [
         {
-          "children": [
+          children: [
             {
-              "type": "text",
-              "value": "children content",
-            },
+              type: 'text',
+              value: 'children content'
+            }
           ],
-          "properties": {},
-          "tagName": "p",
-          "type": "element",
-        },
+          properties: {},
+          tagName: 'p',
+          type: 'element'
+        }
       ],
-      "name": "test",
-      "properties": {},
-      "type": "component",
-    },
+      name: 'test',
+      properties: {},
+      type: 'component'
+    }
   ],
-  "meta": {},
-  "title": "Hello World",
-  "toc": undefined,
+  meta: {},
+  title: 'Hello World',
+  toc: undefined
 }
 `;
 
-exports[`Output as Node should support HTML tag with children markdown 1`] = `
+exports[`Output as Node > should support HTML tag with children markdown 1`] = `
 {
-  "data": [
+  data: [
     {
-      "children": [
+      children: [
         {
-          "type": "text",
-          "value": "Hello World",
-        },
+          type: 'text',
+          value: 'Hello World'
+        }
       ],
-      "properties": {
-        "id": "hello-world",
+      properties: {
+        id: 'hello-world'
       },
-      "tagName": "h1",
-      "type": "element",
+      tagName: 'h1',
+      type: 'element'
     },
     {
-      "children": [
+      children: [
         {
-          "children": [
+          children: [
             {
-              "children": [
+              children: [
                 {
-                  "type": "text",
-                  "value": "blockquote",
-                },
+                  type: 'text',
+                  value: 'blockquote'
+                }
               ],
-              "properties": {},
-              "tagName": "p",
-              "type": "element",
-            },
+              properties: {},
+              tagName: 'p',
+              type: 'element'
+            }
           ],
-          "properties": {},
-          "tagName": "blockquote",
-          "type": "element",
-        },
+          properties: {},
+          tagName: 'blockquote',
+          type: 'element'
+        }
       ],
-      "name": "test",
-      "properties": {},
-      "type": "component",
-    },
+      name: 'test',
+      properties: {},
+      type: 'component'
+    }
   ],
-  "meta": {},
-  "title": "Hello World",
-  "toc": undefined,
+  meta: {},
+  title: 'Hello World',
+  toc: undefined
 }
 `;

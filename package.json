@@ -7,8 +7,8 @@
   "scripts": {
     "clean": "pnpm -r run clean",
     "build": "pnpm -r run build",
-    "test:unit": "node --no-warnings --experimental-vm-modules node_modules/jest/bin/jest.js",
-    "test:type": "pnpm -r run test:type && tsc --noEmit -p __tests__/tsconfig.json",
+    "test:unit": "tsx --tsconfig __tests__/tsconfig.runtime.json --import ./__tests__/helpers/snapshot.ts --test __tests__/*.test.ts",
+    "test:type": "tsc -b",
     "test": "pnpm build && pnpm test:type && pnpm test:unit",
     "prepare": "husky",
     "release": "pnpm test && changeset version && pnpm install --lockfile-only && changeset publish"
@@ -22,9 +22,6 @@
     "@changesets/cli": "^3.1.0",
     "@mdx-js/react": "^3.2.0",
     "@oh-markdown/react": "workspace:*",
-    "@swc/core": "^1.16.2",
-    "@swc/jest": "^0.2.39",
-    "@types/jest": "^30.0.0",
     "@types/lodash.camelcase": "^4.3.9",
     "@types/lodash.kebabcase": "^4.1.9",
     "@types/node": "^24.13.3",
@@ -32,12 +29,11 @@
     "@types/react-dom": "^19.2.7",
     "@typescript/typescript6": "^6.0.2",
     "husky": "^9.1.7",
-    "jest": "^30.5.2",
     "oh-markdown": "workspace:*",
     "pkgroll": "^2.28.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "ts-jest-resolver": "^2.0.1",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.3.4"

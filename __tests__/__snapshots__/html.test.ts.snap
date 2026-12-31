@@ -1,26 +1,24 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
-
-exports[`Output as Html should output html 1`] = `
+exports[`Output as Html > should output html 1`] = `
 {
-  "data": [
+  data: [
     {
-      "content": "<h1 id="hello-world">Hello World</h1><ul><li>123</li><li>123</li></ul><p>asd<br>asd</p><h2 id="asd">asd</h2><p>asd</p><br><p>test content</p>",
-      "type": "html",
-    },
+      content: '<h1 id="hello-world">Hello World</h1><ul><li>123</li><li>123</li></ul><p>asd<br>asd</p><h2 id="asd">asd</h2><p>asd</p><br><p>test content</p>',
+      type: 'html'
+    }
   ],
-  "meta": {},
-  "title": "Hello World",
-  "toc": [
+  meta: {},
+  title: 'Hello World',
+  toc: [
     {
-      "id": "hello-world",
-      "level": 1,
-      "title": "Hello World",
+      id: 'hello-world',
+      level: 1,
+      title: 'Hello World'
     },
     {
-      "id": "asd",
-      "level": 2,
-      "title": "asd",
-    },
-  ],
+      id: 'asd',
+      level: 2,
+      title: 'asd'
+    }
+  ]
 }
 `;

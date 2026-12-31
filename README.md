@@ -19,7 +19,9 @@ pnpm test
 ```
 
 The workspace uses TypeScript 7 for type checking. Each package emits ESM and type declarations to `es/` through pkgroll, which uses `@typescript/typescript6` to bundle declarations.
-`pnpm test` runs the build, type checks, and unit tests. `pnpm clean` removes the build output.
+`pnpm test` builds both packages, checks the parser, renderer, and test projects with `tsc -b`, and runs the tests with `node:test`.
+`tsx` maps the package imports to source files for unit tests. A separate Node.js process tests the built package entry points.
+`pnpm clean` removes the build output.
 
 ## Upgrading to version 2
 

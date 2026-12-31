@@ -1,3 +1,5 @@
+import assert from 'node:assert/strict';
+import { describe, test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Processor } from 'oh-markdown';
@@ -15,8 +17,8 @@ describe('Output JSX', () => {
 
         const str = renderToStaticMarkup(createElement(component));
 
-        expect(str).toBe('<h1 id="hello-world">Hello World</h1>');
-        expect(result.title).toBe('Hello World');
+        assert.equal(str, '<h1 id="hello-world">Hello World</h1>');
+        assert.equal(result.title, 'Hello World');
     });
 
     test('should not generate toc default', async () => {
@@ -24,7 +26,7 @@ describe('Output JSX', () => {
             `# Hello World`,
         );
 
-        expect(result.toc).toBeUndefined();
+        assert.equal(result.toc, undefined);
     });
 
     test('should generate toc', async () => {
@@ -33,9 +35,9 @@ describe('Output JSX', () => {
             { toc: true },
         );
 
-        expect(result.toc).not.toBeUndefined();
-        expect(result.toc).toHaveLength(2);
-        expect(result.toc![0]).toEqual({ id: 'hello-world', level: 1, title: 'Hello World' });
-        expect(result.toc![1]).toEqual({ id: 'subtitle', level: 2, title: 'Subtitle' });
+        assert.deepEqual(result.toc, [
+            { id: 'hello-world', level: 1, title: 'Hello World' },
+            { id: 'subtitle', level: 2, title: 'Subtitle' },
+        ]);
     });
 });

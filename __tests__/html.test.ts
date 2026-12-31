@@ -1,9 +1,10 @@
+import { describe, test } from 'node:test';
 import { Processor } from 'oh-markdown';
 
 describe('Output as Html', () => {
     const processor = new Processor();
 
-    test('should output html', async () => {
+    test('should output html', async t => {
         const result = await processor.toHtml(
             `# Hello World
 
@@ -24,6 +25,6 @@ test content`,
             }
         );
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 });

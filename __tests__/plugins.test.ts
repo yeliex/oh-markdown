@@ -1,3 +1,4 @@
+import { describe, test } from 'node:test';
 import { Processor } from 'oh-markdown';
 
 const md = `# Hello World {#hello,center}
@@ -26,28 +27,28 @@ multi-line
 
 
 describe('Parse Custom Properties', () => {
-    test('should parse custom properties', async () => {
+    test('should parse custom properties', t => {
         const processor = new Processor({ debug: true });
 
         const result = processor.parse(md);
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 
-    test('should convert custom properties to html', async () => {
+    test('should convert custom properties to html', async t => {
         const processor = new Processor({ debug: true });
 
         const result = await processor.toHtml(md);
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 
-    test('should convert custom properties to node', async () => {
+    test('should convert custom properties to node', async t => {
         const processor = new Processor({ debug: true });
 
         const result = await processor.toNode(md);
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 });
 

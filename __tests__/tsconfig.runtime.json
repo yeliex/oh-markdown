@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "paths": {
+      "oh-markdown": ["../packages/parser/src/index.ts"],
+      "@oh-markdown/react": ["../packages/react/src/index.ts"]
+    }
+  },
+  "include": ["./", "../packages/*/src"]
+}

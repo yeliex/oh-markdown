@@ -13,6 +13,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "newLine": "lf",
+    "noEmit": true,
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "noImplicitReturns": true,
@@ -27,6 +28,7 @@
     "skipLibCheck": true,
     "strictNullChecks": true,
     "target": "es2019",
+    "tsBuildInfoFile": "${configDir}/node_modules/.cache/tsconfig.tsbuildinfo",
     "types": ["node", "react"]
   }
 }

@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/parser" },
+    { "path": "./packages/react" },
+    { "path": "./__tests__" }
+  ]
+}
