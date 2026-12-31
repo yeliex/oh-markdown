@@ -1,3 +1,4 @@
+import { describe, test } from 'node:test';
 import { MDComponent } from '@oh-markdown/react';
 import { Processor } from 'oh-markdown';
 import { createElement } from 'react';
@@ -20,7 +21,7 @@ multi-line
 describe('Render Node Result', () => {
     const processor = new Processor();
 
-    test('should render', async () => {
+    test('should render', async t => {
         const result = await processor.toNode(
             `# Hello World
 
@@ -38,10 +39,10 @@ describe('Render Node Result', () => {
             }),
         );
 
-        expect(str).toMatchSnapshot();
+        t.assert.snapshot(str);
     });
 
-    test('should render custom properties', async () => {
+    test('should render custom properties', async t => {
         const result = await processor.toNode(md);
 
         const str = renderToStaticMarkup(
@@ -50,14 +51,14 @@ describe('Render Node Result', () => {
             }),
         );
 
-        expect(str).toMatchSnapshot();
+        t.assert.snapshot(str);
     });
 });
 
 describe('Render Html Result', () => {
     const processor = new Processor();
 
-    test('should render', async () => {
+    test('should render', async t => {
         const result = await processor.toHtml(
             `# Hello World
 
@@ -75,10 +76,10 @@ describe('Render Html Result', () => {
             }),
         );
 
-        expect(str).toMatchSnapshot();
+        t.assert.snapshot(str);
     });
 
-    test('should render custom properties', async () => {
+    test('should render custom properties', async t => {
         const result = await processor.toHtml(md);
 
         const str = renderToStaticMarkup(
@@ -87,6 +88,6 @@ describe('Render Html Result', () => {
             }),
         );
 
-        expect(str).toMatchSnapshot();
+        t.assert.snapshot(str);
     });
 });

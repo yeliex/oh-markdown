@@ -1,16 +1,13 @@
-import { CONTEXT_DIR } from './consts.js';
-import { writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { unlink, writeFile } from 'node:fs/promises';
+import type { ComponentType } from 'react';
 
-const toModule = async (code: string) => {
-    const { currentTestName } = expect.getState();
-
-    const path = `${CONTEXT_DIR}/${currentTestName}.mjs`;
-
-    await writeFile(path, code, 'utf8');
-
-    const m = (await import(path) as any).default;
-
-    return m;
-};
-
-export default toModule;
+export default async function toModule(code: string): Promise<ComponentType> {
+    const url = new URL(`../context/${randomUUID()}.mjs`, import.meta.url);
+    await writeFile(url, code);
+    try {
+        return (await import(url.href)).default;
+    } finally {
+        await unlink(url);
+    }
+}

@@ -3,11 +3,12 @@
   "compileOnSave": true,
   "compilerOptions": {
     "jsx": "react-jsx",
-    "baseUrl": "./",
+    "rootDir": "src",
     "sourceRoot": "src",
     "outDir": "es"
   },
   "include": [
-    "src"
+    "src",
+    "typings/mdx-jsx.d.ts"
   ]
 }

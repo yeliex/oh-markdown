@@ -19,4 +19,3 @@ declare module 'hast' {
 }
 
 /* eslint-enable @typescript-eslint/consistent-type-definitions */
-

@@ -1,9 +1,10 @@
+import { describe, test } from 'node:test';
 import { Processor } from 'oh-markdown';
 
 describe('Output as Node', () => {
     const processor = new Processor();
 
-    test('should output node', async () => {
+    test('should output node', async t => {
         const result = await processor.toNode(
             `# Hello World
 
@@ -15,10 +16,10 @@ describe('Output as Node', () => {
 `,
         );
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 
-    test('should support HTML tag', async () => {
+    test('should support HTML tag', async t => {
         const result = await processor.toNode(
             `# Hello World
 
@@ -26,10 +27,10 @@ describe('Output as Node', () => {
 `,
         );
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 
-    test('should support HTML tag with children', async () => {
+    test('should support HTML tag with children', async t => {
         const result = await processor.toNode(
             `# Hello World
 
@@ -39,10 +40,10 @@ children content
 `,
         );
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 
-    test('should support HTML tag with children markdown', async () => {
+    test('should support HTML tag with children markdown', async t => {
         const result = await processor.toNode(
             `# Hello World
 
@@ -52,6 +53,6 @@ children content
 `,
         );
 
-        expect(result).toMatchSnapshot();
+        t.assert.snapshot(result);
     });
 });
