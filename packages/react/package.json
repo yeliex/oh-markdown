@@ -30,7 +30,7 @@
   },
   "homepage": "https://github.com/yeliex/oh-markdown#readme",
   "dependencies": {
-    "@mdx-js/react": "^3.1.1"
+    "@mdx-js/react": "^3.2.0"
   },
   "devDependencies": {
     "@types/mdx": "^2.0.14",
